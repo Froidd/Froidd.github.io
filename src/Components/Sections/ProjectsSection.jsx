@@ -7,6 +7,8 @@ import ProjectCard from '../UI/ProjectCard';
 import { viewportOnce } from '../../styles/animations';
 import screenshot from '../../assets/ScreenShot002.png';
 import screenshot2 from '../../assets/screenshot2.jpg';
+import gif0 from '../../assets/VideoProject5-ezgif.com-optimize.gif'
+import gif1 from '../../assets/ezgif.com-video-to-gif-converter.gif'
 
 const YOUTUBE_VIDEO_ID = 'JwEtWKo_RZU';
 const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
@@ -49,6 +51,19 @@ const PROJECTS = [
         style: 'youtube',
       },
       { label: '! Jugar !', url: 'https://rxfroi.itch.io/randomlife-reborn', icon: Play, style: 'itchio' },
+    ],
+  },
+  {
+    id: 3,
+    title: 'Rogue Roll',
+    category: 'VIDEOJUEGO',
+    description:
+      'Cada vez que ruedas, tu arma cambia puede ser un rifle de cerrojo o un revólver de chatarra. Y el roll no es solo para cambiar: puedes usarlo para arrollar enemigos directamente. Derrota fichas, cartas y bolas de billar, sube de nivel, elige mejoras, y llega tan lejos como puedas. Cada partida es distinta. Cada roll lo cambia todo. Hecho en 7 días para la "The Very Serious Juniper Dev Game Jam".',
+    images: [gif0, gif1],
+    tech: ['Unreal Engine 5', 'Vulkan'],
+    year: '2026',
+    buttons: (views) => [
+      { label: '! Jugar !', url: 'https://froidddd.itch.io/rogue-roll', icon: Play, style: 'itchio' },
     ],
   },
 ];
