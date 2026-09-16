@@ -1,86 +1,54 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gamepad2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PALETTE, FONTS } from '../../styles/palette';
-import Tag from '../UI/Tag';
-import Button from '../UI/Button';
 
-// ─── Carousel ────────────────────────────────────────────────────────────────
-const ImageCarousel = ({ images, title }) => {
+const MEDIA_STYLE = {
+  position: 'relative', aspectRatio: '16/9', overflow: 'hidden',
+  borderRadius: '8px', backgroundColor: PALETTE.surface,
+};
+
+// ─── Media ────────────────────────────────────────────────────────────────────
+const Carousel = ({ images, title }) => {
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1); // 1 = forward, -1 = backward
   const [paused, setPaused] = useState(false);
 
-  const advance = useCallback(() => {
-    setDirection(1);
-    setIndex((i) => (i + 1) % images.length);
-  }, [images.length]);
-
-  // Auto-advance every 3 s, pause on hover
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(advance, 3000);
+    if (paused || images.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), 4000);
     return () => clearInterval(id);
-  }, [advance, paused]);
-
-  const goTo = (next) => {
-    setDirection(next > index ? 1 : -1);
-    setIndex(next);
-  };
-
-  const variants = {
-    enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
-    center:       { x: 0, opacity: 1 },
-    exit:  (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
-  };
+  }, [paused, images.length]);
 
   return (
     <div
-      style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden' }}
+      className="project-media"
+      style={MEDIA_STYLE}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <AnimatePresence initial={false} custom={direction}>
+      <AnimatePresence initial={false}>
         <motion.img
           key={index}
           src={images[index]}
-          alt={`${title} – ${index + 1}`}
-          custom={direction}
-          variants={variants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.55, ease: 'easeInOut' }}
-          style={{
-            position: 'absolute', inset: 0,
-            width: '100%', height: '100%', objectFit: 'cover',
-          }}
+          alt={`${title} — ${index + 1}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
       </AnimatePresence>
 
-      {/* Dot indicators */}
-      <div style={{
-        position: 'absolute', bottom: '10px', left: '50%',
-        transform: 'translateX(-50%)',
-        display: 'flex', gap: '6px', zIndex: 2,
-      }}>
+      <div style={{ position: 'absolute', bottom: '12px', right: '12px', display: 'flex', gap: '6px', zIndex: 2 }}>
         {images.map((_, i) => (
           <button
             key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Go to image ${i + 1}`}
+            onClick={() => setIndex(i)}
+            aria-label={`Imagen ${i + 1}`}
             style={{
-              width: i === index ? '18px' : '6px',
-              height: '6px',
-              borderRadius: '3px',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-              transition: 'width 0.3s ease, background 0.3s ease',
-              backgroundColor: i === index
-                ? PALETTE.secondary
-                : `${PALETTE.textPrimary}55`,
-              backdropFilter: 'blur(4px)',
+              width: '6px', height: '6px', borderRadius: '50%', padding: 0,
+              backgroundColor: i === index ? PALETTE.textPrimary : `${PALETTE.textPrimary}55`,
+              transition: 'background-color .2s ease',
             }}
           />
         ))}
@@ -89,126 +57,56 @@ const ImageCarousel = ({ images, title }) => {
   );
 };
 
-// ─── Single image (original behaviour) ────────────────────────────────────────
 const SingleImage = ({ src, title }) => (
-  <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden' }}>
-    <motion.img
-      src={src}
-      alt={title}
-      whileHover={{ scale: 1.04 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-    />
+  <div className="project-media" style={MEDIA_STYLE}>
+    <img src={src} alt={title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
   </div>
 );
 
-// ─── Placeholder ──────────────────────────────────────────────────────────────
-const Placeholder = () => (
-  <div style={{
-    aspectRatio: '16/9',
-    backgroundColor: PALETTE.bg,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-  }}>
-    <Gamepad2 size={36} color={PALETTE.textMuted} />
-  </div>
-);
-
-// ─── ProjectCard ──────────────────────────────────────────────────────────────
+// ─── Card ─────────────────────────────────────────────────────────────────────
 const ProjectCard = ({ project }) => {
-  // Support both `images` (array) and legacy `image` (string)
-  const images = project.images?.length > 0
-    ? project.images
-    : project.image
-      ? [project.image]
-      : [];
-
-  const renderMedia = () => {
-    if (images.length === 0) return <Placeholder />;
-    if (images.length === 1) return <SingleImage src={images[0]} title={project.title} />;
-    return <ImageCarousel images={images} title={project.title} />;
-  };
+  const { title, category, year, description, images = [], tech = [], links = [] } = project;
 
   return (
-    <motion.div
-      whileHover={{ y: -6, borderColor: PALETTE.borderAccent }}
-      transition={{ duration: 0.22, ease: 'easeOut' }}
-      style={{
-        backgroundColor: PALETTE.surface,
-        border: `1px solid ${PALETTE.border}`,
-        borderRadius: '13px', overflow: 'hidden',
-      }}
-    >
-      {/* Media area */}
-      <div style={{ position: 'relative' }}>
-        {renderMedia()}
+    <article className="project">
+      {images.length > 1
+        ? <Carousel images={images} title={title} />
+        : images.length === 1 && <SingleImage src={images[0]} title={title} />}
+
+      <div style={{ paddingTop: '20px' }}>
         <div style={{
-          position: 'absolute', top: '10px', right: '10px',
-          backgroundColor: `${PALETTE.bg}cc`,
-          border: `1px solid ${PALETTE.border}`,
-          borderRadius: '5px', padding: '3px 9px',
-          fontSize: '11px', color: PALETTE.textSecondary,
-          backdropFilter: 'blur(8px)',
-          fontFamily: FONTS.mono,
-          zIndex: 3,
+          fontFamily: FONTS.mono, fontSize: '12px', letterSpacing: '.04em',
+          color: PALETTE.textMuted, marginBottom: '10px',
         }}>
-          {project.year}
-        </div>
-      </div>
-
-      {/* Content */}
-      <div style={{ padding: '20px' }}>
-        <div style={{ marginBottom: '8px' }}>
-          <span style={{
-            fontSize: '11px', color: PALETTE.secondary,
-            textTransform: 'uppercase', letterSpacing: '.08em',
-            fontWeight: 600, fontFamily: FONTS.sans,
-          }}>
-            {project.category}
-          </span>
+          {category} · {year}
         </div>
 
-        <h3 style={{
-          fontSize: '17px', fontWeight: 700, color: PALETTE.textPrimary,
-          marginBottom: '10px', fontFamily: FONTS.display, lineHeight: 1.3,
-        }}>
-          {project.title}
+        <h3 style={{ fontSize: '19px', fontWeight: 600, letterSpacing: '-.015em', lineHeight: 1.3, color: PALETTE.textPrimary, marginBottom: '10px' }}>
+          {title}
         </h3>
 
-        <p style={{
-          fontSize: '13px', color: PALETTE.textSecondary, lineHeight: 1.7,
-          marginBottom: '16px', fontFamily: FONTS.sans,
-        }}>
-          {project.description}
+        <p style={{ fontSize: '14px', lineHeight: 1.7, color: PALETTE.textSecondary, marginBottom: '16px' }}>
+          {description}
         </p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
-          {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
-        </div>
+        {tech.length > 0 && (
+          <div style={{ fontFamily: FONTS.mono, fontSize: '12px', color: PALETTE.textMuted, marginBottom: links.length ? '18px' : 0 }}>
+            {tech.join(' · ')}
+          </div>
+        )}
 
-        {project.buttons?.length > 0 && (
-          <div style={{
-            display: 'flex', gap: '9px',
-            borderTop: `1px solid ${PALETTE.border}`, paddingTop: '16px',
-          }}>
-            {project.buttons.map((btn, i) => (
-              <Button
-                key={i}
-                variant={btn.style}
-                href={btn.url}
-                icon={btn.icon}
-                size="sm"
-                customBg={btn.customBg}
-                customHover={btn.customHover}
-                customText={btn.customText}
-                style={{ flex: 1 }}
-              >
-                {btn.label}
-              </Button>
+        {links.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', fontSize: '14px', fontWeight: 500 }}>
+            {links.map(({ label, url }) => (
+              <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-link">
+                {label}
+                <ArrowUpRight size={14} strokeWidth={1.75} />
+              </a>
             ))}
           </div>
         )}
       </div>
-    </motion.div>
+    </article>
   );
 };
 

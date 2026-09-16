@@ -1,12 +1,20 @@
-# React + Vite
+# Froid — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal de desarrollo en Unreal Engine. Sitio estático construido con React + Vite y desplegado en GitHub Pages.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev        # servidor local
+npm run predeploy  # build de producción en dist/
+```
 
-## Expanding the ESLint configuration
+El contador de visitas de YouTube en Proyectos usa la variable `VITE_YOUTUBE_API_KEY` (definida como secreto en GitHub Actions). Sin ella, el enlace se muestra sin visitas.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura
+
+- `src/data/projects.js` — contenido de los proyectos (títulos, descripciones, imágenes, enlaces)
+- `src/styles/palette.js` — colores, tipografías y medidas del sistema visual
+- `src/Components/Sections/` — secciones de la página
+- `src/Components/UI/` — componentes reutilizables
