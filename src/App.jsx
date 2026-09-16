@@ -70,8 +70,33 @@ const App = () => {
           .btn-secondary { background: transparent; color: ${PALETTE.textPrimary}; border-color: ${PALETTE.borderStrong}; }
           .btn-secondary:hover { background: ${PALETTE.surface}; border-color: #454545; }
 
-          .project-media { border: 1px solid ${PALETTE.border}; transition: border-color .2s ease; }
-          .project:hover .project-media { border-color: ${PALETTE.borderStrong}; }
+          /* Project cards — rotating gradient ring, shine sweep and lifted shadow on hover */
+          @property --ring-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+          @keyframes ring-spin { to { --ring-angle: 360deg; } }
+          .project-media {
+            border: 1px solid ${PALETTE.border};
+            transition: border-color .25s ease, box-shadow .45s ease;
+          }
+          .project:hover .project-media {
+            border-color: transparent;
+            box-shadow: 0 40px 80px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.04);
+          }
+          .project-ring {
+            position: absolute; inset: -1px; border-radius: 9px; padding: 1px;
+            pointer-events: none; z-index: 2; opacity: 0;
+            background: conic-gradient(from var(--ring-angle), transparent 0 45%, rgba(237,237,237,.95) 70%, transparent 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: ring-spin 2.2s linear infinite;
+            transition: opacity .35s ease;
+          }
+          .project:hover .project-ring { opacity: 1; }
+          .project-shine {
+            position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%;
+            pointer-events: none; z-index: 1;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.06) 60%, transparent 100%);
+          }
+          @media (prefers-reduced-motion: reduce) { .project-ring { animation: none; } }
 
           @media (max-width: 900px) {
             .grid-2 { grid-template-columns: 1fr; gap: 56px; }

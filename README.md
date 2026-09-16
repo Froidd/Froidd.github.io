@@ -14,7 +14,8 @@ El contador de visitas de YouTube en Proyectos usa la variable `VITE_YOUTUBE_API
 
 ## Estructura
 
-- `src/data/projects.js` — contenido de los proyectos (títulos, descripciones, imágenes, enlaces)
+- `src/data/projects.js` — contenido de los proyectos; los textos bilingües se escriben como `L('español', 'english')`
+- `src/i18n/translations.js` — textos de la interfaz en español e inglés (el idioma se guarda en `localStorage` y se detecta del navegador la primera vez)
 - `src/styles/palette.js` — colores, tipografías y medidas del sistema visual
 - `src/Components/Sections/` — secciones de la página
 - `src/Components/UI/` — componentes reutilizables

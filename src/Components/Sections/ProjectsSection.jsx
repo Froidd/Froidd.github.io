@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { stagger, staggerItem, viewportOnce } from '../../styles/animations';
 import { PROJECTS, YOUTUBE_VIDEO_ID } from '../../data/projects';
+import { useLang } from '../../i18n/context';
 import SectionHeader from '../UI/SectionHeader';
 import ProjectCard from '../UI/ProjectCard';
 
@@ -14,6 +13,7 @@ function formatViews(n) {
 }
 
 const ProjectsSection = () => {
+  const { t, pick } = useLang();
   const [views, setViews] = useState(null);
 
   useEffect(() => {
@@ -27,35 +27,31 @@ const ProjectsSection = () => {
       .catch(() => {}); // falla silenciosamente, el enlace queda sin visitas
   }, []);
 
+  // Resolve link labels to the active language, appending the view count where requested.
   const projects = PROJECTS.map((p) => ({
     ...p,
-    links: p.links.map((l) =>
-      l.showViews && views ? { ...l, label: `${l.label} · ${formatViews(views)} visitas` } : l
-    ),
+    links: p.links.map((l) => ({
+      ...l,
+      label: l.showViews && views
+        ? `${pick(l.label)} · ${formatViews(views)} ${t.projects.views}`
+        : pick(l.label),
+    })),
   }));
 
   return (
     <section id="proyectos" className="container">
       <div className="section">
         <SectionHeader
-          eyebrow="Proyectos"
-          title="Trabajo seleccionado."
-          subtitle="Proyectos publicados y personales desarrollados con Unreal Engine."
+          eyebrow={t.projects.eyebrow}
+          title={t.projects.title}
+          subtitle={t.projects.subtitle}
         />
 
-        <motion.div
-          className="projects-grid"
-          variants={stagger(0.1, 0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-        >
-          {projects.map((project) => (
-            <motion.div key={project.id} variants={staggerItem}>
-              <ProjectCard project={project} />
-            </motion.div>
+        <div className="projects-grid">
+          {projects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

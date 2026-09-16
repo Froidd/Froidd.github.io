@@ -3,18 +3,22 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { PALETTE, FONTS, LAYOUT } from '../../styles/palette';
 import { EASE } from '../../styles/animations';
+import { useLang } from '../../i18n/context';
+import LangToggle from './LangToggle';
 
-const NAV_LINKS = [
-  { label: 'Sobre mí',  target: 'about'     },
-  { label: 'Proyectos', target: 'proyectos' },
-  { label: 'Contacto',  target: 'contacto'  },
+const NAV_TARGETS = [
+  { key: 'about',    target: 'about'     },
+  { key: 'projects', target: 'proyectos' },
+  { key: 'contact',  target: 'contacto'  },
 ];
 
 const scrollTo = (target) =>
   document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
 
 const Navbar = ({ scrolled }) => {
+  const { t } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
+  const solid = scrolled || menuOpen;
 
   const go = (target) => {
     scrollTo(target);
@@ -30,10 +34,10 @@ const Navbar = ({ scrolled }) => {
         style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
           height: LAYOUT.navHeight,
-          backgroundColor: scrolled || menuOpen ? `${PALETTE.bg}d9` : 'transparent',
-          backdropFilter: scrolled || menuOpen ? 'blur(12px)' : 'none',
-          WebkitBackdropFilter: scrolled || menuOpen ? 'blur(12px)' : 'none',
-          borderBottom: `1px solid ${scrolled || menuOpen ? PALETTE.border : 'transparent'}`,
+          backgroundColor: solid ? `${PALETTE.bg}d9` : 'transparent',
+          backdropFilter: solid ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: solid ? 'blur(12px)' : 'none',
+          borderBottom: `1px solid ${solid ? PALETTE.border : 'transparent'}`,
           transition: 'background-color .25s ease, border-color .25s ease',
         }}
       >
@@ -41,28 +45,32 @@ const Navbar = ({ scrolled }) => {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             style={{ fontSize: '15px', fontWeight: 600, letterSpacing: '-.01em', color: PALETTE.textPrimary }}
-            aria-label="Ir al inicio"
+            aria-label={t.nav.home}
           >
             Froid
           </button>
 
-          <nav className="nav-links" style={{ gap: '32px' }} aria-label="Principal">
-            {NAV_LINKS.map(({ label, target }) => (
-              <button key={target} className="nav-link" onClick={() => go(target)} style={{ fontSize: '14px', fontWeight: 500 }}>
-                {label}
-              </button>
-            ))}
-          </nav>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+            <nav className="nav-links" style={{ gap: '32px' }}>
+              {NAV_TARGETS.map(({ key, target }) => (
+                <button key={target} className="nav-link" onClick={() => go(target)} style={{ fontSize: '14px', fontWeight: 500 }}>
+                  {t.nav[key]}
+                </button>
+              ))}
+            </nav>
 
-          <button
-            className="nav-hamburger"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-            style={{ alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', color: PALETTE.textSecondary }}
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+            <LangToggle />
+
+            <button
+              className="nav-hamburger"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+              aria-expanded={menuOpen}
+              style={{ alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', marginRight: '-8px', color: PALETTE.textSecondary }}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </motion.header>
 
@@ -79,8 +87,8 @@ const Navbar = ({ scrolled }) => {
               borderBottom: `1px solid ${PALETTE.border}`,
             }}
           >
-            <nav className="container" style={{ display: 'flex', flexDirection: 'column', padding: '8px 24px 16px' }} aria-label="Principal móvil">
-              {NAV_LINKS.map(({ label, target }) => (
+            <nav className="container" style={{ display: 'flex', flexDirection: 'column', padding: '8px 24px 16px' }}>
+              {NAV_TARGETS.map(({ key, target }) => (
                 <button
                   key={target}
                   className="nav-link"
@@ -91,7 +99,7 @@ const Navbar = ({ scrolled }) => {
                     borderBottom: `1px solid ${PALETTE.border}`,
                   }}
                 >
-                  {label}
+                  {t.nav[key]}
                 </button>
               ))}
             </nav>
