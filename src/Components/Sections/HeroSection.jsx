@@ -66,7 +66,7 @@ const HeroSection = () => {
 
         <motion.div variants={staggerItem} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Button variant="primary" onClick={scrollToProjects}>{t.hero.viewProjects}</Button>
-          <Button variant="secondary" href="mailto:fazeares6567@gmail.com" target="_self">{t.hero.contact}</Button>
+          <Button variant="secondary" href="mailto:froiddev@froiddev.site" target="_self">{t.hero.contact}</Button>
         </motion.div>
       </motion.div>
 

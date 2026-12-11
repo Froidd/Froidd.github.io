@@ -1,7 +1,9 @@
 {
   "name": "froidd-github-io",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "send_email": [{ "name": "EMAIL" }],
   "routes": [
     { "pattern": "froiddev.site", "custom_domain": true },
     { "pattern": "www.froiddev.site", "custom_domain": true }

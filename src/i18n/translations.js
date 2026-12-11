@@ -49,6 +49,11 @@ export const DICT = {
       eyebrow: 'Contacto',
       title: 'Trabajemos juntos.',
       subtitle: 'Abierto a colaboraciones y proyectos de desarrollo de videojuegos.',
+      form: {
+        title: 'Contactarme', name: 'Nombre', email: 'Email', subject: 'Asunto', message: 'Mensaje',
+        send: 'Enviar', sending: 'Enviando…', sent: 'Mensaje enviado. Te responderé pronto.',
+        error: 'No se pudo enviar. Escríbeme directamente a',
+      },
     },
     footer: { role: 'Desarrollador Unreal Engine' },
   },
@@ -101,6 +106,11 @@ export const DICT = {
       eyebrow: 'Contact',
       title: 'Let\'s work together.',
       subtitle: 'Open to collaborations and game development projects.',
+      form: {
+        title: 'Contact me', name: 'Name', email: 'Email', subject: 'Subject', message: 'Message',
+        send: 'Send', sending: 'Sending…', sent: 'Message sent. I\'ll get back to you soon.',
+        error: 'Could not send it. Email me directly at',
+      },
     },
     footer: { role: 'Unreal Engine Developer' },
   },

@@ -69,6 +69,19 @@ const App = () => {
           .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
           .btn-secondary { background: transparent; color: ${PALETTE.textPrimary}; border-color: ${PALETTE.borderStrong}; }
           .btn-secondary:hover { background: ${PALETTE.surface}; border-color: #454545; }
+          .btn:disabled { opacity: .6; cursor: default; }
+
+          .contact-form { display: grid; gap: 16px; max-width: 640px; margin-top: 64px; }
+          .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+          .contact-form label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; color: ${PALETTE.textSecondary}; }
+          .contact-form input, .contact-form textarea {
+            font: inherit; font-size: 15px; color: ${PALETTE.textPrimary};
+            background: ${PALETTE.surface}; border: 1px solid ${PALETTE.border}; border-radius: 6px;
+            padding: 12px 14px; transition: border-color .15s ease;
+          }
+          .contact-form input:focus, .contact-form textarea:focus { border-color: ${PALETTE.textSecondary}; }
+          .contact-form textarea { resize: vertical; min-height: 140px; }
+          .contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 
           /* Project cards — rotating gradient ring, shine sweep and lifted shadow on hover */
           @property --ring-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -110,6 +123,7 @@ const App = () => {
             .nav-hamburger { display: flex; }
             .hero-title { font-size: 56px !important; }
             .contact-email { font-size: 22px !important; }
+            .contact-row { grid-template-columns: 1fr; }
           }
         `}</style>
 
